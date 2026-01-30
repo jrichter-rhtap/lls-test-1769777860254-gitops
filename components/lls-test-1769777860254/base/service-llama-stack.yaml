@@ -1,0 +1,20 @@
+# Service for Llama Stack Server
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  labels:
+    app.kubernetes.io/instance: lls-test-1769777860254-llama-stack
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/name: lls-test-1769777860254-llama-stack
+  name: lls-test-1769777860254-llama-stack
+spec:
+  ports:
+    - port: 8321
+      protocol: TCP
+      targetPort: 8321
+      name: http
+  selector:
+    app.kubernetes.io/instance: lls-test-1769777860254-llama-stack
+

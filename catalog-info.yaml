@@ -1,0 +1,23 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: lls-test-1769777860254-gitops
+  description: GitOps manifest for Llama Stack Agentic - lls-test-1769777860254   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:
+    # ArgoCD apps from this template used rhtap-gitops as the grouping
+    argocd/app-selector: rhtap/gitops=lls-test-1769777860254
+    janus-idp.io/tekton: lls-test-1769777860254 
+    backstage.io/kubernetes-id: lls-test-1769777860254 
+    backstage.io/techdocs-ref: dir:. 
+spec:
+  type: gitops
+  owner: user:default/Guest 
+  lifecycle: experimental
+  dependsOn:
+    - component:lls-test-1769777860254  
+
